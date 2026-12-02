@@ -1,0 +1,83 @@
+{
+  "brand": "AgentTrust Mesh",
+  "networks": [
+    {
+      "name": "agenttrust_mesh",
+      "front_man": "trust_orchestrator",
+      "hocon": "./agenttrust_mesh.network.json",
+      "description": "Open Agentic Web discovery directory, MVP 0.3 conformance auditor, and Web Crypto ECDSA P-256 AgentFacts trust verifier.",
+      "tags": [
+        "agentified-website",
+        "trust-infrastructure",
+        "nanda-agentfacts",
+        "discovery-directory"
+      ],
+      "sample_queries": [
+        "Audit all indexed Open Agentic Web peers and rank them by trust score and irreversible action risk.",
+        "Issue a cryptographic AgentFacts attestation for Tidewhistle Guesthouse and verify its manifest integrity.",
+        "Simulate a manifest tampering attack on a peer site and check if the cryptographic verifier catches it.",
+        "Compare Little Oven Pizza and Harbor Tours for a safe read-only weekend itinerary without irreversible commits."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open-read-only",
+    "deny_origins": [],
+    "note": "Reads public CORS-enabled Open Agentic Web manifests and .well-known/nsdeploy.json files; requires explicit visitor confirmation before registering new peers or invoking irreversible actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agenttrust_mesh",
+    "front_man": "trust_orchestrator",
+    "available": false,
+    "reason": "Static browser-first Open Agentic Website hosted on HTTPS with CORS-enabled public artifacts."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agenttrust_mesh",
+        "front_man": "trust_orchestrator",
+        "aliases": [
+          "agenttrust_mesh",
+          "trust_orchestrator"
+        ],
+        "url": "agenttrust_mesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_directory",
+      "inspect_site",
+      "compare_peers",
+      "issue_attestation",
+      "verify_attestation",
+      "register_peer"
+    ]
+  }
+}

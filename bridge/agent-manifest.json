@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "agenttrust_mesh"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

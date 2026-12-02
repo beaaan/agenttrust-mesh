@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agenttrust_mesh",
+  "front_man": "trust_orchestrator",
+  "available": false,
+  "reason": "Static browser-first Open Agentic Website hosted on HTTPS with CORS-enabled public artifacts."
+}

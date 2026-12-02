@@ -1,0 +1,13 @@
+{
+  "name": "agenttrust-mesh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:network": "node tools/cognizant-build_network.mjs agenttrust_mesh.hocon --manifest agent-manifest.json",
+    "check:network": "node tools/cognizant-build_network.mjs agenttrust_mesh.hocon --manifest agent-manifest.json --check",
+    "test": "node --test tests/sdk.test.mjs",
+    "serve": "node tools/serve_local.mjs --port 8088"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agenttrust_mesh",
+      "front_man": "trust_orchestrator",
+      "aliases": [
+        "agenttrust_mesh",
+        "trust_orchestrator"
+      ],
+      "url": "agenttrust_mesh"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

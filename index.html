@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentTrust Mesh — Open Agentic Web Discovery & Cryptographic Trust Hub</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 5l9 4v7c0 5.4-3.8 9.9-9 11-5.2-1.1-9-5.6-9-11V9l9-4z' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3Cpath d='M12.2 16.2l2.6 2.6 5.2-5.4' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">A</div>
+          <div>
+            <h1>AgentTrust Mesh</h1>
+            <div class="brand-sub">Open Agentic Web Discovery, MVP 0.3 Spec Auditor &amp; NANDA-Style Web Crypto Trust Hub</div>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <span class="pill pill-ok" id="self-audit-pill" data-testid="self-audit-pill">Auditing self…</span>
+          <span class="key-chip">Web Crypto ECDSA P-256: <code id="signer-key-id">initializing…</code></span>
+        </div>
+      </header>
+
+      <section class="artifact-strip" aria-label="Published Open Agentic Web Artifacts">
+        <div><strong>Conforming Open Agentic Web Artifacts:</strong> publicly inspectable &amp; CORS-ready</div>
+        <div class="artifact-links">
+          <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a>
+          <a href="./agenttrust_mesh.network.json" target="_blank">agenttrust_mesh.network.json</a>
+          <a href="./.well-known/nsdeploy.json" target="_blank">.well-known/nsdeploy.json</a>
+          <a href="./agent-mcp.json" target="_blank">agent-mcp.json</a>
+          <a href="./bridge/action-bridge.html" target="_blank">bridge/action-bridge.html</a>
+          <a href="./sdk/agent-trust.js" target="_blank">sdk/agent-trust.js</a>
+        </div>
+      </section>
+
+      <main class="grid">
+        <!-- Left Column: Directory & Spec + Crypto Inspector -->
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Open Agentic Web Peer Directory</h2>
+              <span class="muted-sm">Click any peer to inspect 8 MVP 0.3 checks &amp; ECDSA proofs</span>
+            </div>
+            <form class="url-form" id="url-audit-form">
+              <input
+                id="custom-url-input"
+                type="url"
+                placeholder="Paste any public CORS-enabled Open Agentic Web URL (https://…)"
+                aria-label="Audit public Open Agentic Web URL"
+              />
+              <button type="submit" class="btn">Live Audit URL</button>
+            </form>
+            <div class="peer-list" id="peer-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>MVP 0.3 Compliance &amp; AgentFacts Cryptographic Inspector</h2>
+              <span class="pill pill-teal">nanda-agentfacts/v1</span>
+            </div>
+            <div id="inspector-body"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Multi-Agent Mesh + Official Cognizant BYOK Runtime + Community SDK -->
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>3-Agent Browser Runtime &amp; Community SDK</h2>
+              <span class="muted-sm">trust_orchestrator · discovery_auditor · crypto_verifier</span>
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button type="button" class="active" data-tab="mesh" data-testid="tab-mesh">Instant 3-Agent Mesh</button>
+              <button type="button" data-tab="byok" data-testid="tab-byok">Official BYOK Runtime</button>
+              <button type="button" data-tab="sdk" data-testid="tab-sdk">Community SDK</button>
+            </div>
+
+            <!-- Tab 1: Instant Zero-Key Deterministic 3-Agent Mesh -->
+            <div class="tab-panel active" id="panel-mesh">
+              <div class="prompt-chips">
+                <button type="button" class="chip" data-testid="chip-audit" data-sample-prompt="Audit all indexed Open Agentic Web peers and rank them by trust score.">
+                  Audit &amp; rank all peers
+                </button>
+                <button type="button" class="chip" data-testid="chip-sign" data-sample-prompt="Issue a cryptographic AgentFacts attestation for Tidewhistle Guesthouse and verify it.">
+                  Sign Tidewhistle AgentFacts
+                </button>
+                <button type="button" class="chip" data-testid="chip-tamper" data-sample-prompt="Simulate a manifest tamper attack on Little Oven Pizza and run crypto verification.">
+                  Simulate manifest tamper attack
+                </button>
+                <button type="button" class="chip" data-testid="chip-compare" data-sample-prompt="Compare peers for a safe read-only weekend itinerary without irreversible actions.">
+                  Negotiate safe read-only peers
+                </button>
+              </div>
+              <div class="mesh-trace" id="mesh-trace" data-testid="mesh-trace"></div>
+              <form class="mesh-form" id="mesh-form">
+                <input
+                  id="mesh-input"
+                  type="text"
+                  placeholder="Ask the 3-agent trust mesh (zero API key required)…"
+                  aria-label="Ask the 3-agent trust mesh"
+                />
+                <button type="submit" class="btn">Run Agents</button>
+              </form>
+            </div>
+
+            <!-- Tab 2: Official Cognizant Open Agentic Web Browser Runtime (BYOK: Otari / OpenRouter / OpenAI / Anthropic / Gemini) -->
+            <div class="tab-panel" id="panel-byok">
+              <p class="muted-sm" id="byok-status" style="margin-top: 0;">Booting official Cognizant browser runtime…</p>
+              <div id="agent-app"></div>
+            </div>
+
+            <!-- Tab 3: Reusable Community Library (sdk/agent-trust.js) -->
+            <div class="tab-panel" id="panel-sdk">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div class="muted-sm">Drop-in zero-dependency ES module for any Open Agentic Web builder (MIT)</div>
+                <button type="button" class="btn-sm btn-teal" id="copy-sdk-btn">Copy Snippet</button>
+              </div>
+              <pre class="sdk-pre" id="sdk-snippet">import {
+  fetchLiveAgenticSite,
+  generateTrustKeyPair,
+  signAgentFacts,
+  verifyAgentFacts,
+  createApprovalGuard,
+} from "./sdk/agent-trust.js";
+
+// 1. Live-audit any Open Agentic Web site (MVP 0.3)
+const site = await fetchLiveAgenticSite("https://beaaan.github.io/agenttrust-mesh/");
+console.log(site.audit.score, site.audit.grade); // 100 "A+"
+
+// 2. Issue & verify Web Crypto ECDSA P-256 NANDA AgentFacts receipt
+const keyPair = await generateTrustKeyPair();
+const receipt = await signAgentFacts(site.originUrl, site.manifest, site.network, keyPair, site.audit);
+const check = await verifyAgentFacts(receipt, site.manifest, site.network);
+console.log(check.valid, check.manifestIntact); // true true
+
+// 3. Gate irreversible actions behind signed human confirmation receipts
+const guard = createApprovalGuard(keyPair);
+const proof = await guard.createReceipt("register_peer", { originUrl: site.originUrl });
+console.log(await guard.verifyReceipt(proof, "register_peer", { originUrl: site.originUrl })); // true</pre>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>
